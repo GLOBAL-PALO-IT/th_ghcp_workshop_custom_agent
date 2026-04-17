@@ -1,6 +1,6 @@
 # Standards Checker Skill
 
-This skill validates code against the project's quality and security standards.
+This skill validates code against the project's quality and security standards defined in `.github/copilot-instructions.md`.
 
 ## When to Use
 
@@ -13,52 +13,54 @@ Invoke this skill when reviewing or implementing code to ensure compliance with 
 ### 1. Security (OWASP Top 10)
 
 ```
-CHECK: No dangerouslySetInnerHTML without DOMPurify sanitization
-CHECK: No user input rendered without escaping
-CHECK: No hardcoded secrets, API keys, or tokens in source files
-CHECK: No eval() or Function() constructor usage
+CHECK: Sanitize all user inputs — never render raw input
+CHECK: No dangerouslySetInnerHTML without sanitization
+CHECK: Use parameterized queries for any data operations
+CHECK: No hardcoded API keys, tokens, or secrets in client-side code
 CHECK: All form submissions include CSRF protection
-CHECK: No sensitive data stored in localStorage/sessionStorage without encryption
-CHECK: HTTP-only cookies for authentication tokens
-CHECK: Content Security Policy headers recommended
 ```
 
-### 2. Code Patterns
+### 2. React / TypeScript Patterns
 
 ```
-CHECK: All components are functional (no class components)
-CHECK: Hooks follow Rules of Hooks (top-level, React functions only)
-CHECK: useEffect has proper dependency arrays
-CHECK: useEffect cleanup functions present for subscriptions/timers
-CHECK: No prop drilling beyond 2 levels (use context or state management)
-CHECK: Error boundaries wrap critical UI sections
-CHECK: Loading and error states handled for async operations
+CHECK: Use functional components with hooks exclusively (no class components)
+CHECK: Prefer named exports over default exports for components
+CHECK: No `any` types — TypeScript strict mode enforced
+CHECK: Components are small and focused (single responsibility)
+CHECK: Reusable logic extracted into custom hooks in src/hooks/
+CHECK: Component-specific types colocated in component file; shared types in src/types/
 ```
 
-### 3. Code Smells
+### 3. Naming Conventions
 
 ```
-CHECK: No unused imports or variables
-CHECK: No commented-out code blocks
-CHECK: No magic numbers (use named constants)
-CHECK: No functions longer than 50 lines
-CHECK: No files longer than 300 lines
-CHECK: Maximum nesting depth ≤ 3 levels
-CHECK: No duplicate code blocks (DRY)
-CHECK: No overly complex conditions (cyclomatic complexity ≤ 10)
-```
-
-### 4. Naming Conventions
-
-```
-CHECK: Components use PascalCase
-CHECK: Variables and functions use camelCase
-CHECK: Custom hooks prefixed with "use"
-CHECK: Constants use UPPER_SNAKE_CASE
+CHECK: Components use PascalCase (e.g., UserProfile.tsx)
+CHECK: Custom hooks use camelCase prefixed with "use" (e.g., useAuth.ts)
+CHECK: Utilities use camelCase (e.g., formatDate.ts)
 CHECK: Types and interfaces use PascalCase
-CHECK: CSS classes use kebab-case
-CHECK: File names match export names
-CHECK: Test files use <name>.spec.ts pattern
+CHECK: Constants use UPPER_SNAKE_CASE (e.g., MAX_RETRY_COUNT)
+CHECK: CSS classes use kebab-case (e.g., user-profile)
+CHECK: Git branches follow pattern: feature/<ISSUE-KEY>-<kebab-case-name>
+```
+
+### 4. Code Quality
+
+```
+CHECK: No dead code — remove unused imports, variables, and functions
+CHECK: No magic numbers — use named constants
+CHECK: Maximum nesting depth ≤ 3 levels
+CHECK: DRY principle — extract duplicated logic into shared utilities
+CHECK: Prefer early returns over deep nesting
+CHECK: All functions have clear, descriptive names
+```
+
+### 5. Testing
+
+```
+CHECK: Every feature has Playwright e2e test coverage
+CHECK: Tests are in tests/e2e/ directory
+CHECK: Test files follow naming pattern: <feature-name>.spec.ts
+CHECK: All tests pass before any commit
 ```
 
 ## Output Format

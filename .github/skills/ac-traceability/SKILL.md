@@ -1,3 +1,8 @@
+---
+name: ac-traceability
+description: Maps acceptance criteria to implementation code and tests to ensure complete coverage. Use after implementing a feature or during code review to verify all acceptance criteria are satisfied.
+---
+
 # AC Traceability Skill
 
 This skill maps acceptance criteria to implementation code and tests to ensure complete coverage.

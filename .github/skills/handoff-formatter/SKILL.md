@@ -1,3 +1,8 @@
+---
+name: handoff-formatter
+description: Formats consistent handoff payloads between agents to ensure smooth workflow transitions. Use when transitioning work between Jira Manager, React Dev, and Code Reviewer agents.
+---
+
 # Handoff Formatter Skill
 
 This skill formats consistent handoff payloads between agents to ensure smooth workflow transitions.
