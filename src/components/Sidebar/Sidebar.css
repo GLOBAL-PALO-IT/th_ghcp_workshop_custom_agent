@@ -1,0 +1,90 @@
+.blog-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.blog-sidebar__card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.blog-sidebar__heading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333333;
+  margin: 0 0 1.25rem;
+  border-bottom: 1px solid #e8e3da;
+  padding-bottom: 0.75rem;
+}
+
+.blog-sidebar__category-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.blog-sidebar__category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.blog-sidebar__category-name {
+  font-size: 0.9375rem;
+  color: #555;
+  font-weight: 400;
+}
+
+.blog-sidebar__category-count {
+  font-size: 0.9375rem;
+  color: #9f9f9f;
+}
+
+.blog-sidebar__recent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.blog-sidebar__recent-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.blog-sidebar__recent-thumb {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.blog-sidebar__recent-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.blog-sidebar__recent-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #333;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.blog-sidebar__recent-date {
+  font-size: 0.8125rem;
+  color: #9f9f9f;
+}

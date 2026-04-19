@@ -1,0 +1,127 @@
+.blog-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Hero */
+.blog-hero {
+  position: relative;
+  height: 320px;
+  background-image: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+}
+
+.blog-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.blog-hero__overlay {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.blog-hero__logo {
+  font-size: 2.5rem;
+  color: #b88e2f;
+}
+
+.blog-hero__heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #333333;
+  margin: 0;
+}
+
+.blog-hero__breadcrumb {
+  margin-top: 0.25rem;
+}
+
+.blog-hero__breadcrumb-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.9375rem;
+  color: #555;
+}
+
+.blog-hero__breadcrumb-link {
+  color: #b88e2f;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.blog-hero__breadcrumb-link:hover,
+.blog-hero__breadcrumb-link:focus {
+  color: #9a7526;
+  outline: 2px solid #9a7526;
+  outline-offset: 2px;
+}
+
+.blog-hero__breadcrumb-sep {
+  color: #9f9f9f;
+}
+
+/* Main layout */
+.blog-main {
+  flex: 1;
+  padding: 3rem 1.5rem;
+}
+
+.blog-main__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* Blog posts grid */
+.blog-posts__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .blog-main__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-hero {
+    height: 240px;
+  }
+
+  .blog-hero__heading {
+    font-size: 1.75rem;
+  }
+
+  .blog-main {
+    padding: 2rem 1rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .blog-hero {
+    height: 200px;
+  }
+}

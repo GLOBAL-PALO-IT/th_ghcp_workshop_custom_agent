@@ -1,0 +1,140 @@
+.site-footer {
+  background: #fff;
+  border-top: 1px solid #e8e3da;
+  font-family: 'Poppins', sans-serif;
+  margin-top: 4rem;
+}
+
+.site-footer__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 2rem;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+  gap: 2rem;
+}
+
+.site-footer__logo {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 1rem;
+}
+
+.site-footer__address {
+  font-style: normal;
+  color: #9f9f9f;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.site-footer__heading {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #9f9f9f;
+  margin-bottom: 1.25rem;
+}
+
+.site-footer__link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.site-footer__link {
+  color: #333;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.site-footer__link:hover,
+.site-footer__link:focus {
+  color: #b88e2f;
+  outline: 2px solid #b88e2f;
+  outline-offset: 2px;
+}
+
+.site-footer__newsletter-label {
+  display: block;
+  font-size: 0.875rem;
+  color: #9f9f9f;
+  margin-bottom: 0.75rem;
+  font-weight: 400;
+}
+
+.site-footer__newsletter-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.site-footer__newsletter-input {
+  flex: 1;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid #d2c7b5;
+  border-radius: 4px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  color: #333;
+}
+
+.site-footer__newsletter-input:focus {
+  outline: 2px solid #b88e2f;
+  outline-offset: 1px;
+  border-color: #b88e2f;
+}
+
+.site-footer__newsletter-btn {
+  background: #b88e2f;
+  color: #fff;
+  border: none;
+  padding: 0.625rem 1.25rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.site-footer__newsletter-btn:hover,
+.site-footer__newsletter-btn:focus {
+  background: #9a7526;
+  outline: 2px solid #9a7526;
+  outline-offset: 2px;
+}
+
+.site-footer__bottom {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid #e8e3da;
+}
+
+.site-footer__copyright {
+  color: #9f9f9f;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer__newsletter-row {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,101 @@
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #e8e3da;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  font-family: 'Poppins', sans-serif;
+}
+
+.site-header__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: #000;
+}
+
+.site-header__logo {
+  font-size: 1.75rem;
+  color: #b88e2f;
+}
+
+.site-header__brand-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.site-header__nav-list {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-header__nav-link {
+  text-decoration: none;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.site-header__nav-link:hover,
+.site-header__nav-link:focus {
+  color: #b88e2f;
+  outline: 2px solid #b88e2f;
+  outline-offset: 2px;
+}
+
+.site-header__menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+  padding: 0.25rem 0.5rem;
+}
+
+.site-header__menu-toggle:focus {
+  outline: 2px solid #b88e2f;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .site-header__menu-toggle {
+    display: block;
+  }
+
+  .site-header__nav {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border-bottom: 1px solid #e8e3da;
+    padding: 1rem 1.5rem;
+  }
+
+  .site-header__nav--open {
+    display: block;
+  }
+
+  .site-header__nav-list {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}

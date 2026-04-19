@@ -1,0 +1,49 @@
+.features-section {
+  background: #faf3ea;
+  padding: 3.5rem 1.5rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.features-section__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.features-section__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.features-section__icon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+}
+
+.features-section__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #242424;
+  margin: 0 0 0.25rem;
+}
+
+.features-section__desc {
+  font-size: 0.875rem;
+  color: #898989;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .features-section__inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .features-section__inner {
+    grid-template-columns: 1fr;
+  }
+}
