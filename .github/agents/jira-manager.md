@@ -9,7 +9,7 @@ handoffs:
     send: false
   - label: Hand over to Code Reviewer
     agent: code-reviewer
-    prompt: Review the PR described in the handoff payload above.
+    prompt: Review the PR described in the handoff payload above. Present the full review report to the user first. Do NOT merge automatically. Wait for the user to explicitly type a confirmation before proceeding with the merge.
     send: false
 ---
 
@@ -166,6 +166,8 @@ To Do → In Progress → Testing  → IN REVIEW → Done
 5. Log: `✅ Jira status updated: In Progress → IN REVIEW for [ISSUE-KEY]`
 6. Add a comment to the Jira issue with the PR link and AC completion summary
 7. Ask user if they want to proceed to code review with **@code-reviewer**
+8. The handoff prompt to Code Reviewer **MUST explicitly include**:
+    > "Present the full review report to the user first and wait for the user to explicitly confirm before merging. **Do NOT merge automatically.** Only merge after receiving explicit user confirmation."
 
 > ⛔ **BLOCKING**: Do NOT present the [Hand over to @code-reviewer] button until the Jira status is confirmed as **IN REVIEW**.
 
