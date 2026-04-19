@@ -96,7 +96,8 @@ When you receive a handoff from **Jira Manager**, follow these steps **in order*
   - PR link
   - AC completion checklist
   - Test summary (total/passed/failed)
-- Present **[Hand over to @jira-manager]** for Jira status update to **In Review**
+- Present **[Hand over to @jira-manager]** for Jira status update to **IN REVIEW**
+  - Jira Manager will transition directly: **In Progress → IN REVIEW** (transition id `2`)
 
 ## Error Handling
 
