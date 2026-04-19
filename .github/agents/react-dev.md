@@ -121,19 +121,37 @@ git branch --show-current
 - Log: `🔒 Waiting for commit confirmation (type "ยืนยัน")`
 
 ### Step 8: Commit and Create PR
+
+> ⛔ **HARD GATE**: Step 9 MUST NOT begin until a real PR URL is confirmed in this step.  
+> Presenting the handoff to Jira Manager without a live PR link is a critical workflow violation.
+
 - 🔧 Using skill: `handoff-formatter`
 - Commit all changes with a descriptive message: `feat([ISSUE-KEY]): <summary>`
-- Push the feature branch
-- Create a Pull Request targeting `main` using GitHub MCP tools:
+- Push the feature branch to remote
+- Create a Pull Request targeting `main` using the GitHub MCP `create_pull_request` tool:
   - **Title**: `[ISSUE-KEY] <issue summary>`
-  - **Body**: Include AC checklist with completion status and test summary
+  - **Body**: Detailed description including:
+    - Jira issue link
+    - Summary of what was implemented
+    - New files created and files modified (with brief description of each)
+    - AC checklist with completion status and link to implementation file per AC
+    - Test summary table (total / passed / failed)
+    - Security & standards checklist
+- **VERIFY**: After calling `create_pull_request`, confirm the tool returned a real PR URL (e.g. `https://github.com/.../pull/123`)
+- **If the tool returns a form/panel instead of a URL** (i.e. requires user to click Submit), wait for the user to confirm the PR was submitted and provide the PR number/URL before continuing
 - Log: `✅ PR created: <PR-link>`
 
+> ⛔ **DO NOT proceed to Step 9 until you have a confirmed, live PR URL. A pending form is NOT a created PR.**
+
 ### Step 9: Hand Back to Jira Manager
+
+> ⛔ **PREREQUISITE**: You MUST have a confirmed PR URL from Step 8 before running this step.  
+> If Step 8 did not produce a live PR link, **STOP** and ask the user to submit the PR form first.
+
 - Format handoff payload with:
   - Issue key
   - Branch name
-  - PR link
+  - PR link (must be a real URL, not a placeholder)
   - AC completion checklist
   - Test summary (total/passed/failed)
 - Present **[Hand over to @jira-manager]** for Jira status update to **IN REVIEW**
