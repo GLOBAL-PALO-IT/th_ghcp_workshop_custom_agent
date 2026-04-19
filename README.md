@@ -65,7 +65,7 @@ npm run dev
 
 The project uses two MCP remote servers configured in `.vscode/mcp.json`:
 
-- **Atlassian MCP** (`https://mcp.atlassian.com/v1/sse`) — for Jira operations (Jira Manager)
+- **Atlassian MCP** (`https://mcp.atlassian.com/v1/mcp`) — for Jira operations (Jira Manager)
 - **GitHub Copilot Insiders MCP** (`https://api.githubcopilot.com/mcp/insiders`) — for Git/PR operations (React Dev, Code Reviewer)
 
 > ⚠️ **Demo only**: Credentials are provided as placeholders. In production, use environment variables and never commit secrets.
