@@ -58,7 +58,7 @@ When you receive a handoff from **Jira Manager**, follow these steps **in order*
   - User interaction flows
 
 ### Step 5: Run Tests and Fix
-- Run all Playwright e2e tests
+- Run all Playwright e2e tests with: `npx playwright test`
 - If any test fails:
   1. Diagnose the failure
   2. Fix the code or test
@@ -66,6 +66,11 @@ When you receive a handoff from **Jira Manager**, follow these steps **in order*
   4. Repeat up to **3 iterations** maximum
 - **All tests must pass** before proceeding
 - Log: `✅ All tests passed (X/X)`
+- After tests complete (pass or fail), **always** open the HTML report automatically:
+  ```
+  npx playwright show-report
+  ```
+  This opens the report in the browser with **video recordings** for every test run
 
 ### Step 6: Present Code for Review
 - Show a summary of all changes made:
