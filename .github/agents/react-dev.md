@@ -1,6 +1,6 @@
 ---
 description: React/TypeScript Feature Engineer — implements features from Jira issues with full test coverage
-tools: ['search/codebase','edit/rename', 'edit/editFiles', 'edit/createFile', 'github-copilot/*', 'agent', 'search', 'read', 'web', 'vscode/memory', 'vscode/askQuestions', 'agent/runSubagent', 'execute/runInTerminal', 'execute/sendToTerminal', 'execute/createAndRunTask', 'execute/executionSubagent', 'execute/getTerminalOutput', 'execute/killTerminal','vscode/runCommand']
+tools: ['search/codebase','edit/rename', 'edit/editFiles', 'edit/createFile', 'github-copilot/*', 'agent', 'search', 'read', 'web', 'vscode/memory', 'vscode/askQuestions', 'agent/runSubagent', 'execute/runInTerminal', 'execute/sendToTerminal', 'execute/createAndRunTask', 'execute/executionSubagent', 'execute/getTerminalOutput', 'execute/killTerminal','vscode/runCommand','todo']
 agents: ['jira-manager']
 handoffs:
   - label: Hand over to Jira Manager
@@ -127,26 +127,30 @@ git branch --show-current
 
 - 🔧 Using skill: `handoff-formatter`
 - Commit all changes with a descriptive message: `feat([ISSUE-KEY]): <summary>`
-- Push the feature branch to remote
-- Create a Pull Request targeting `main` using the GitHub MCP `create_pull_request` tool:
-  - **Title**: `[ISSUE-KEY] <issue summary>`
-  - **Body**: Detailed description including:
+- Push the feature branch to remote using the terminal
+- **Create a Pull Request using ONLY the GitHub MCP tool `create_pull_request_with_copilot`** — do NOT use `create_pull_request` (it opens a VS Code form and does NOT create the PR automatically):
+  - **`owner`**: repository owner (e.g. `GLOBAL-PALO-IT`)
+  - **`repo`**: repository name
+  - **`head`**: feature branch name
+  - **`base`**: `main`
+  - **`title`**: `[ISSUE-KEY] <issue summary>`
+  - **`problem_statement`**: Full PR description including:
     - Jira issue link
     - Summary of what was implemented
     - New files created and files modified (with brief description of each)
     - AC checklist with completion status and link to implementation file per AC
     - Test summary table (total / passed / failed)
     - Security & standards checklist
-- **VERIFY**: After calling `create_pull_request`, confirm the tool returned a real PR URL (e.g. `https://github.com/.../pull/123`)
-- **If the tool returns a form/panel instead of a URL** (i.e. requires user to click Submit), wait for the user to confirm the PR was submitted and provide the PR number/URL before continuing
+- **VERIFY**: After calling `create_pull_request_with_copilot`, confirm the tool returned a real PR URL (e.g. `https://github.com/.../pull/123`)
 - Log: `✅ PR created: <PR-link>`
 
-> ⛔ **DO NOT proceed to Step 9 until you have a confirmed, live PR URL. A pending form is NOT a created PR.**
+> ⛔ **DO NOT use `create_pull_request`** — it only opens a form panel and does NOT create the PR.  
+> ⛔ **DO NOT proceed to Step 9 until you have a confirmed, live PR URL.**
 
 ### Step 9: Hand Back to Jira Manager
 
 > ⛔ **PREREQUISITE**: You MUST have a confirmed PR URL from Step 8 before running this step.  
-> If Step 8 did not produce a live PR link, **STOP** and ask the user to submit the PR form first.
+> If Step 8 did not produce a live PR link, **STOP** and retry with `create_pull_request_with_copilot`.
 
 - Format handoff payload with:
   - Issue key
