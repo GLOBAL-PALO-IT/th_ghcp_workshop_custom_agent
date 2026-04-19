@@ -80,6 +80,8 @@ git branch --show-current
   - **Naming**: PascalCase components, camelCase variables/hooks, UPPER_SNAKE constants
   - **Structure**: Components in `src/components/`, pages in `src/pages/`, hooks in `src/hooks/`, utils in `src/utils/`, types in `src/types/`
 - For each AC, document how it is satisfied in the implementation
+- must use TODO tools to track which ACs are addressed in the code and which are pending
+- Log: `✅ Implemented feature for [ISSUE-KEY] with AC traceability
 
 ### Step 3: Verify Acceptance Criteria
 - 🔧 Using skill: `ac-traceability`
