@@ -5,7 +5,11 @@ agents: ['jira-manager']
 handoffs:
   - label: Hand over to Jira Manager
     agent: jira-manager
-    prompt: Update Jira status for the completed implementation described above.
+    prompt: >
+      Update Jira status for the completed implementation described above.
+      When subsequently handing off to the Code Reviewer, the handoff prompt MUST include:
+      "Present the full review report to the user first. Do NOT merge automatically.
+      Wait for the user to explicitly type a confirmation before proceeding with the merge."
     send: false
 ---
 
@@ -128,30 +132,55 @@ git branch --show-current
 - 🔧 Using skill: `handoff-formatter`
 - Commit all changes with a descriptive message: `feat([ISSUE-KEY]): <summary>`
 - Push the feature branch to remote using the terminal
-- **Create a Pull Request using ONLY the GitHub MCP tool `create_pull_request_with_copilot`** — do NOT use `create_pull_request` (it opens a VS Code form and does NOT create the PR automatically):
-  - **`owner`**: repository owner (e.g. `GLOBAL-PALO-IT`)
-  - **`repo`**: repository name
-  - **`head`**: feature branch name
-  - **`base`**: `main`
-  - **`title`**: `[ISSUE-KEY] <issue summary>`
-  - **`problem_statement`**: Full PR description including:
-    - Jira issue link
-    - Summary of what was implemented
-    - New files created and files modified (with brief description of each)
-    - AC checklist with completion status and link to implementation file per AC
-    - Test summary table (total / passed / failed)
-    - Security & standards checklist
-- **VERIFY**: After calling `create_pull_request_with_copilot`, confirm the tool returned a real PR URL (e.g. `https://github.com/.../pull/123`)
+- **Create a Pull Request via the GitHub REST API using PowerShell** — this is the only reliable method (both `create_pull_request` and `create_pull_request_with_copilot` do NOT work: the former opens a VS Code form, the latter delegates to a background Copilot agent):
+
+  ```powershell
+  # Retrieve stored GitHub token from Git Credential Manager
+  $cred_output = ("protocol=https`nhost=github.com`n" | git credential fill 2>&1)
+  $token = ($cred_output | Select-String "^password=(.+)" | ForEach-Object { $_.Matches[0].Groups[1].Value })
+
+  if ($token) {
+    $headers = @{ Authorization = "token $token"; Accept = "application/vnd.github.v3+json" }
+    $prBody = @"
+  ## Jira Issue
+  [ISSUE-KEY](https://paknarathip-1761287107232.atlassian.net/browse/ISSUE-KEY)
+
+  ## Summary
+  <what was implemented>
+
+  ## AC Checklist
+  - [x] AC1: ...
+  - [x] AC2: ...
+
+  ## Test Summary
+  | Total | Passed | Failed |
+  |-------|--------|---------|
+  | X | X | 0 |
+  "@
+    $body = @{
+      title = "[ISSUE-KEY] <issue summary>"
+      body  = $prBody
+      head  = "feature/<branch-name>"
+      base  = "main"
+    } | ConvertTo-Json
+    $resp = Invoke-RestMethod -Uri "https://api.github.com/repos/<owner>/<repo>/pulls" -Method Post -Headers $headers -Body $body -ContentType "application/json"
+    "PR created: " + $resp.html_url
+  }
+  ```
+
+- **VERIFY**: The command outputs `PR created: https://github.com/.../pull/N` — this is the live PR URL
 - Log: `✅ PR created: <PR-link>`
 
-> ⛔ **DO NOT use `create_pull_request`** — it only opens a form panel and does NOT create the PR.  
-> ⛔ **DO NOT proceed to Step 9 until you have a confirmed, live PR URL.**
+> ⛔ **DO NOT use `create_pull_request`** — it opens a VS Code form panel, NOT a real API call.  
+> ⛔ **DO NOT use `create_pull_request_with_copilot`** — it delegates to a Copilot background agent, which is not what we want here.  
+> ⛔ **DO NOT proceed to Step 9 until you have a confirmed, live PR URL from the PowerShell output.**
 
 ### Step 9: Hand Back to Jira Manager
 
 > ⛔ **PREREQUISITE**: You MUST have a confirmed PR URL from Step 8 before running this step.  
-> If Step 8 did not produce a live PR link, **STOP** and retry with `create_pull_request_with_copilot`.
+> If Step 8 did not produce a live PR link, **STOP** and retry the PowerShell REST API approach.
 
+- 🔧 Using skill: `handoff-formatter`
 - Format handoff payload with:
   - Issue key
   - Branch name
@@ -161,6 +190,8 @@ git branch --show-current
 - Present **[Hand over to @jira-manager]** for Jira status update to **IN REVIEW**
   - Jira Manager will transition directly: **In Progress → IN REVIEW** (transition id `2`)
   - **Jira Manager MUST update the status to IN REVIEW BEFORE presenting the Code Reviewer handoff button**
+  - The handoff prompt to Code Reviewer **MUST explicitly include**:
+    > "Present the full review report to the user first and wait for the user to explicitly confirm before merging. **Do NOT merge automatically.** Only merge after receiving explicit user confirmation."
 
 > ⛔ Do NOT skip this handoff. React Dev's job ends at PR creation. Jira Manager owns the status transition to IN REVIEW.
 
@@ -170,7 +201,7 @@ git branch --show-current
 |-------|--------|
 | Branch creation fails | Check if branch exists; if so, use existing branch or suggest new name |
 | Test fails after 3 fix iterations | Report unresolved failures, show details, ask user for guidance |
-| PR creation fails | Retry once, then show error and suggest manual PR creation |
+| PR creation fails | Verify git credentials exist (`cmdkey /list \| Select-String github`), then retry the PowerShell REST API. If token missing, `git pull` once to trigger credential prompt |
 | AC cannot be implemented | Report which AC is blocked and why, ask user for clarification |
 
 ## Rules
