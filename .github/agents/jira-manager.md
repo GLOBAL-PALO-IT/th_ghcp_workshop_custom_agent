@@ -92,6 +92,55 @@ To Do → In Progress → Testing  → IN REVIEW → Done
 3. State the total count found (e.g. "Found **3 stories** with **To Do** status")
 4. Ask if the user wants more details on any specific issue
 
+### When a user asks for details on a specific issue:
+1. Call `mcp_atlassian_getJiraIssue` with `responseContentFormat: "markdown"`
+2. **Always** present the issue in this exact format — **do NOT truncate any text, show all content in full**:
+
+```
+## [KEY](https://paknarathip-1761287107232.atlassian.net/browse/KEY) — [Summary]
+
+| Field | Value |
+|-------|-------|
+| **Type** | [Issue Type] |
+| **Status** | [Status] |
+| **Priority** | [Priority] |
+| **Story Points** | [SP or —] |
+| **Assignee** | [Assignee displayName or Unassigned] |
+| **Reporter** | [Reporter displayName] |
+| **Created** | [created date formatted as DD MMM YYYY] |
+| **Updated** | [updated date formatted as DD MMM YYYY] |
+| **Labels** | [labels joined by comma, or —] |
+| **Due Date** | [duedate formatted as DD MMM YYYY, or —] |
+
+### User Story
+> [Full user story text from description — do not truncate]
+
+### Business Value
+- [Each bullet point from Business Value section]
+
+### Acceptance Criteria
+
+| # | Given (สถานการณ์) | When (การกระทำ) | Then (ผลลัพธ์ที่ผู้ใช้เห็น) |
+|---|-------|------|------|
+| 1 | [Full Given text — do not truncate] | [Full When text — do not truncate] | [Full Then text — do not truncate] |
+| 2 | ... | ... | ... |
+
+### Notes
+- [Any bullet notes from the description — show every bullet in full]
+```
+
+   - Extract **User Story** from the `User story:` section in the description
+   - Extract **Business Value** bullet points if present in the description — omit section if not present
+   - Parse the **Acceptance Criteria table** from the description — preserve full text in every cell, never shorten
+   - Extract **Notes** from any bullet points at the bottom of the description
+   - If a section is missing, omit it entirely (do not show empty headers)
+   - **NEVER truncate or summarize any cell content — display the complete original text**
+3. **After presenting the issue details**, always ask:
+   > "คุณต้องการให้ implement [ISSUE-KEY] นี้เลยไหม?
+   > ถ้ายืนยัน ผมจะ:
+   > - อัปเดต Jira status → **In Progress**
+   > - Handoff ให้ **@react-dev** ไป implement พร้อม Playwright e2e tests"
+
 ### When a user selects an issue to implement:
 1. Retrieve full issue details including **all acceptance criteria (ACs)**
 2. Present the issue summary and ACs clearly
