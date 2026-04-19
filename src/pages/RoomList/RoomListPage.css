@@ -1,0 +1,11 @@
+.room-list-page {
+  padding: 1.5rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+  .room-list-page {
+    padding: 1rem;
+  }
+}

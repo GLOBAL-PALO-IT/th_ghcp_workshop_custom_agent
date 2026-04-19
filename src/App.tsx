@@ -1,19 +1,20 @@
-﻿import { useState } from 'react'
-import './App.css'
+﻿import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { RoomListPage } from './pages/RoomList/RoomListPage';
+import { RoomDetailPage } from './pages/RoomDetail/RoomDetailPage';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
+    <BrowserRouter>
+      <div className="app">
+        <Routes>
+          <Route path="/" element={<Navigate to="/rooms" replace />} />
+          <Route path="/rooms" element={<RoomListPage />} />
+          <Route path="/rooms/:id" element={<RoomDetailPage />} />
+        </Routes>
       </div>
-    </>
-  )
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
