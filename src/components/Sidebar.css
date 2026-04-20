@@ -1,0 +1,102 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+}
+
+.sidebar-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  border: 1px solid #e8e0d5;
+}
+
+.sidebar-card__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333333;
+  margin: 0 0 1rem 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #b88e2f;
+}
+
+/* Categories */
+.sidebar-categories-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sidebar-categories-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  text-decoration: none;
+  color: #555555;
+  font-size: 0.9375rem;
+  border-bottom: 1px solid #f0f0f0;
+  transition: color 0.2s ease;
+}
+
+.sidebar-categories-link:hover {
+  color: #b88e2f;
+}
+
+.sidebar-categories-count {
+  font-weight: 600;
+  color: #333333;
+}
+
+/* Recent Posts */
+.sidebar-recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar-recent-link {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  text-decoration: none;
+  color: #333333;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar-recent-link:hover {
+  opacity: 0.8;
+}
+
+.sidebar-recent-thumbnail {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.sidebar-recent-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar-recent-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #333333;
+  line-height: 1.4;
+}
+
+.sidebar-recent-date {
+  font-size: 0.8125rem;
+  color: #888888;
+}
