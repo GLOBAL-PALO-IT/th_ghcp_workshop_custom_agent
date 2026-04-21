@@ -1,5 +1,7 @@
 # Global Copilot Instructions
 
+- always answer in Thai language
+
 ## Project Context
 
 This is a **GitHub Copilot Custom Agent Demo** featuring 3 coordinated agents that manage a full development lifecycle: from Jira issue → implementation → code review → merge.
