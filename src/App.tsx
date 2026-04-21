@@ -1,5 +1,7 @@
-﻿export function App() {
-  return <h1>Hello World</h1>
+﻿import { BlogPage } from './pages/BlogPage';
+
+export function App() {
+  return <BlogPage />;
 }
 
 export default App;
