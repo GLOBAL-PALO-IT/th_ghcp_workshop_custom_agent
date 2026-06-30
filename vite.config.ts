@@ -71,7 +71,7 @@ function mockApiPlugin(): Plugin {
   return {
     name: 'mock-api',
     configureServer(server) {
-      server.middlewares.use('/api/rooms', (req, res, next) => {
+      server.middlewares.use('/api/rooms', (req: { url?: string }, res, next) => {
         const rawId = req.url?.slice(1);
         if (!rawId) {
           next();

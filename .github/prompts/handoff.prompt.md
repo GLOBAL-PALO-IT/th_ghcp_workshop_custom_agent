@@ -1,8 +1,8 @@
 ---
-mode: agent
+agent: agent
 description: Format and execute agent-to-agent handoff with payload
 tools:
-  - codebase
+  - search/codebase
 ---
 
 # Agent Handoff
