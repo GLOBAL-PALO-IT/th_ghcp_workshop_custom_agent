@@ -1,9 +1,6 @@
 ---
-mode: agent
+agent: agent
 description: Review code against project standards and produce actionable report
-tools:
-  - codebase
-  - terminal
 ---
 
 # Code Review

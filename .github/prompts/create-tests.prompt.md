@@ -1,11 +1,6 @@
 ---
-mode: agent
+agent: agent
 description: Generate Playwright e2e tests for implemented features
-tools:
-  - codebase
-  - terminal
-  - editFiles
-  - createFile
 ---
 
 # Create Playwright E2E Tests

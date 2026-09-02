@@ -1,11 +1,6 @@
 ---
-mode: agent
+agent: agent
 description: Implement a feature based on Jira acceptance criteria
-tools:
-  - codebase
-  - terminal
-  - editFiles
-  - createFile
 ---
 
 # Implement Feature from Acceptance Criteria
